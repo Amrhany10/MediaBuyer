@@ -35,6 +35,12 @@ const CASES = [
     kpis:[['3,474','Orders'],['3.06M','Total Sales'],['6.96x','ROAS'],['818','AOV'],['2.83%','Website CVR']],
     shots:['ads-nov-meta.jpg','ads-nov-store.jpg'] },
 
+  { dark:true, tag:'Fashion Brand', per:'1 – 10 نوفمبر 2026',
+    title:'1.6 مليون مبيعات في أول 10 أيام من نوفمبر',
+    body:'',
+    kpis:[['1,825','Orders'],['1.6M','Total Sales'],['7.30x','ROAS'],['774','AOV'],['2.00%','Website CVR']],
+    shots:['ads-nov10-meta.jpg','ads-nov10-store.jpg'] },
+
   { dark:true, tag:'Fashion Brand', per:'9 ديسمبر 2026',
     title:'عائد 27 ضعف ومعدل تحويل 6.12% في يوم',
     body:'',
