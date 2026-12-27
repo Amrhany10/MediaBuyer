@@ -4,21 +4,21 @@
 
 /* (ب) النتيجة الكبيرة اللي بتتغير مع كل فتحة للصفحة */
 const HIGHLIGHTS = [
-  { fig:'4.64', unit:'مليون جنيه',
-    what:'مبيعات لبراند فاشون في شهر واحد',
-    meta:'بإنفاق إعلاني 350.8 ألف  ·  ROAS 13.2x  ·  6,005 أوردر' },
-  { fig:'2.57', unit:'مليون جنيه',
-    what:'مبيعات لبراند فاشون في شهر واحد',
-    meta:'بإنفاق إعلاني 224 ألف  ·  ROAS 11.5x  ·  3,914 أوردر' },
+  { fig:'4.64', unit:'Million EGP',
+    what:'Revenue for a fashion brand in one month',
+    meta:'Spend 350.8K  ·  ROAS 13.2x  ·  6,005 Orders' },
+  { fig:'2.57', unit:'Million EGP',
+    what:'Revenue for a fashion brand in one month',
+    meta:'Spend 224K  ·  ROAS 11.5x  ·  3,914 Orders' },
   { fig:'27.8', unit:'ROAS',
-    what:'أعلى ROAS في يوم واحد',
-    meta:'4.1 ألف جنيه رجعوا 114.6 ألف  ·  تحويل الويب سايت 4.25%' },
-  { fig:'1.21', unit:'مليون جنيه',
-    what:'مبيعات في 9 أيام لبراند فاشون',
-    meta:'بإنفاق 68.5 ألف  ·  ROAS 17.7x  ·  1,300 أوردر' },
-  { fig:'1.59', unit:'مليون جنيه',
-    what:'مبيعات ويب سايت في 3 أسابيع',
-    meta:'1,763 أوردر  ·  الأوردرات زادت 215%  ·  الزيارات زادت 157%' }
+    what:'Highest ROAS in a single day',
+    meta:'4.1K EGP returned 114.6K  ·  Website CR 4.25%' },
+  { fig:'1.21', unit:'Million EGP',
+    what:'Revenue in 9 days for a fashion brand',
+    meta:'Spend 68.5K  ·  ROAS 17.7x  ·  1,300 Orders' },
+  { fig:'1.59', unit:'Million EGP',
+    what:'Website revenue in 3 weeks',
+    meta:'1,763 Orders  ·  Orders +215%  ·  Sessions +157%' }
 ];
 
 /* كيس ستادي الإعلانات — كل كارت حملة أو فترة لوحدها */
@@ -89,7 +89,29 @@ const MSGS = [
 ];
 
 /* الويب سايتس — كارت كيس ستادي لكل واحد */
+const ICONS = {"Fashion Brand": "<path d=\"M12 5a2 2 0 1 1 1.4 1.9c-.9.3-1.4.9-1.4 1.6v1\"/><path d=\"M12 9.5 3.6 15.8c-1 .8-.5 2.2.7 2.2h15.4c1.2 0 1.7-1.4.7-2.2L12 9.5Z\"/>", "Korean Cosmetics": "<path d=\"M9.5 3h5\"/><path d=\"M10 3v3.4L7.8 9.7A3 3 0 0 0 7.3 11.4V18a3 3 0 0 0 3 3h3.4a3 3 0 0 0 3-3v-6.6a3 3 0 0 0-.5-1.7L14 6.4V3\"/><path d=\"M7.5 13.5h9\"/>", "Coffee Gear": "<path d=\"M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z\"/><path d=\"M16 9.5h1.8a2.5 2.5 0 0 1 0 5H16\"/><path d=\"M7 3v2.2M11 3v2.2\"/>", "Coffee Brand": "<path d=\"M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z\"/><path d=\"M16 9.5h1.8a2.5 2.5 0 0 1 0 5H16\"/><path d=\"M7 3v2.2M11 3v2.2\"/>", "Home Appliances": "<path d=\"M9 3v4.5M15 3v4.5\"/><path d=\"M6 7.5h12v3.2a6 6 0 1 1-12 0V7.5Z\"/><path d=\"M12 17v4\"/>"};
+
+const CATS = {"fayrouza-home-after.jpg": ["Fashion Brand", "moova", "Redesign", "moova"], "adeer-home-after.jpg": ["Fashion Brand", "adeer", "Redesign", "adeer"], "sleepwear-product-after.jpg": ["Fashion Brand", "stylesmile", "Redesign", "stylesmile"], "kbeauty-home-after.jpg": ["Korean Cosmetics", "kbeauty", "Redesign", "kbeauty"], "accessories-product-after.jpg": ["Fashion Brand", "accessories", "Redesign", "accessories"], "gadgets-home-new.jpg": ["Home Appliances", "gadgets", "New", null], "coffee-b-home-new.jpg": ["Coffee Gear", "coffeeb", "New", null], "dresses-product-new.jpg": ["Fashion Brand", "dresses", "New", null], "pajamas-product-after.jpg": ["Fashion Brand", "pajamas", "Redesign", "pajamas"], "coffee-a-home-new.jpg": ["Coffee Brand", "coffeea", "Redesign", null]};
+
 const PROJECTS = [
+  { card:'fayrouza-home-after.jpg', dark:true, tags:['فاشون','إعادة بناء وإثبات'],
+    title:'ويب سايت فاشون — ريبراند وإعادة بناء',
+    problem:'الويب سايت كان شغال بس بارد: مفيش ريفيوز ولا إثبات إن المنتج مطلوب، ومفيش أي سبب يخلي العميل يستعجل.',
+    did:'حطيت إثبات اجتماعي في كل خطوة، وعناصر ثقة وإلحاح، وسهلت على العميل اختيار المقاس.',
+    result:'العميل بقى يشوف إن المنتج مطلوب وهو بيتصفح. البراند غيّر اسمه التجاري بعد التسليم بشهر — نفس الويب سايت.',
+    built:'ريبراند وإعادة بناء',
+    after:[['fayrouza-home-after.jpg','الرئيسية — بعد'],['modest-product-after.jpg','صفحة المنتج — بعد'],['modest-collection-after.jpg','جريد المنتجات — بعد']],
+    before:[['modest-home-before.jpg','الرئيسية — قبل'],['modest-product-before.jpg','صفحة المنتج — قبل'],['modest-collection-before.jpg','جريد المنتجات — قبل']] },
+
+  { card:'adeer-home-after.jpg', dark:true, tags:['فاشون نسائي','إعادة بناء الواجهة'],
+    title:'ويب سايت فاشون نسائي — من ثيم جاهز لويب سايت براند',
+    problem:'الويب سايت كان ثيم جاهز زي ما هو: الرئيسية صورة وفورم إيميل وخلاص. مفيش أقسام تتصفح منها، ومفيش أي حاجة تقول للعميلة تبص على إيه ولا تبدأ منين.',
+    did:'بنيت الواجهة من أول وجديد على هوية البراند: قسمت المنتجات على كوليكشنات بالموسم، وظهّرت الخصم والسعر القديم على كل قطعة، وعملت طريق واضح من الرئيسية للمنتج للسلة.',
+    result:'الكوليكشن كله بقى باين من الرئيسية، والعميلة بتوصل للمنتج في خطوتين بدل ما تدور.',
+    built:'إعادة بناء الواجهة',
+    after:[['adeer-home-after.jpg','الرئيسية — بعد'],['adeer-collection-after.jpg','الكوليكشن — بعد']],
+    before:[['adeer-home-before.jpg','الرئيسية — قبل']] },
+
   { card:'sleepwear-product-after.jpg', dark:true, tags:['فاشون','إعادة بناء صفحة المنتج'],
     title:'ويب سايت ملابس بيتي — صفحة منتج مبنية للبيع',
     problem:'الموقع كان بيخلص بسرعة قدام العميل: صورة وسعر وزرار وخلاص. مفيش ريفيوز، مفيش ثقة، ومفيش أي حاجة تخليه يكمل الشرا دلوقتي.',
@@ -156,16 +178,7 @@ const PROJECTS = [
     did:'عملت ريديزاين كامل حوالين حكاية البراند، وحطيت عروض وعناصر ثقة في صفحة المنتج.',
     result:'الويب سايت بقى شكله براند مش محل، وبقى بيعرض أكتر من منتج في المرة.',
     built:'إعادة تصميم',
-    after:[['coffee-a-home-new.jpg','الرئيسية'],['coffee-a-product-new.jpg','صفحة المنتج']], before:[] },
-
-  { card:'modest-product-after.jpg', dark:true, tags:['فاشون','إعادة بناء وإثبات'],
-    title:'ويب سايت أزياء محتشمة — مبني على الإثبات',
-    problem:'الويب سايت كان شغال بس بارد: مفيش ريفيوز ولا إثبات إن المنتج مطلوب، ومفيش أي سبب يخلي العميل يستعجل.',
-    did:'حطيت إثبات اجتماعي في كل خطوة، وعناصر ثقة وإلحاح، وسهلت على العميل اختيار المقاس.',
-    result:'العميل بقى يشوف إن المنتج مطلوب وهو بيتصفح. (البراند غير اسمه التجاري بعد التسليم بشهر — نفس الويب سايت.)',
-    built:'إعادة بناء',
-    after:[['modest-product-after.jpg','صفحة المنتج — بعد'],['modest-home-after.jpg','الرئيسية — بعد'],['modest-collection-after.jpg','جريد المنتجات — بعد']],
-    before:[['modest-product-before.jpg','صفحة المنتج — قبل'],['modest-home-before.jpg','الرئيسية — قبل'],['modest-collection-before.jpg','جريد المنتجات — قبل']] }
+    after:[['coffee-a-home-new.jpg','الرئيسية'],['coffee-a-product-new.jpg','صفحة المنتج']], before:[] }
 ];
 
 /* ============================================================
@@ -223,26 +236,55 @@ function renderMsgs(){
 /* ---------- كروت الويب سايتس ---------- */
 function renderProjects(){
   const el = $('#projList'); if(!el) return;
-  el.innerHTML = PROJECTS.map((p,i)=>`
-    <article class="proj${p.dark?' dark':''}">
-      <div class="pr-shell">
-        <div class="pr-pic"><img src="assets/img/${p.card}" alt="${p.title}" loading="lazy"></div>
+  const grab = (list,kind) => { const h = list.find(x => x[0].indexOf('-'+kind+'-') > -1); return h ? h[0] : null; };
+  const pickOne = (p,kinds) => { for(const k of kinds){ const h = grab(p.after,k); if(h) return h; } return p.card; };
+  const clip = (name,state) => `<video src="assets/vid/${name}-${state}.mp4" muted loop playsinline preload="none"></video>`;
+  el.className = 'show';
+  el.innerHTML = PROJECTS.map((p,i)=>{
+    const home = pickOne(p,['home','collection','product']);
+    const prod = pickOne(p,['product','collection','home']);
+    const info = CATS[p.card] || ['', null, '', null];
+    const kind = info[2] || (p.before.length ? 'Redesign' : 'New');
+    const main = info[1]
+      ? clip(info[1],'after')
+      : `<img src="assets/img/${home}" alt="${p.title}" loading="lazy" onerror="this.closest('.scard').remove()">`;
+    // النسخة القديمة تظهر ورا الموبايل في حالة الريديزاين بس
+    let back = '';
+    const oldShot = grab(p.before,'home') || grab(p.before,'product') || grab(p.before,'collection');
+    if(kind === 'Redesign' && (info[3] || oldShot)){
+      const was = info[3] ? clip(info[3],'before')
+        : `<img src="assets/img/${oldShot}" alt="" loading="lazy">`;
+      back = `<div class="backwrap"><span class="ptag">Before</span><div class="ph back">${was}</div></div>`;
+    }
+    return `
+    <article class="scard${back ? '' : ' solo'}">
+      <div class="sc-stage" data-gal="${i}" data-set="after">
+        <span class="sc-chip">${kind}</span>
+        ${back}
+        <div class="ph main">${main}</div>
       </div>
-      <div class="pr-body">
-        <div class="tags">${p.tags.map(t=>`<span class="pill tag">${t}</span>`).join('')}</div>
-        <h3>${p.title}</h3>
-        <div class="pr-rows">
-          <div class="pr-row"><b>المشكلة</b><p>${p.problem}</p></div>
-          <div class="pr-row"><b>عملت إيه</b><p>${p.did}</p></div>
-          <div class="pr-row"><b>النتيجة</b><p>${p.result}</p></div>
+      <div class="sc-body">
+        <div class="sc-head">
+          <span class="sc-mark"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[info[0]] || ICONS['Fashion Brand']}</svg></span>
+          <h3>${info[0]}</h3>
         </div>
-        <div class="pr-actions">
-          <button class="main" data-gal="${i}" data-set="after">شوف الصفحات كاملة</button>
-          ${p.before.length ? `<button data-gal="${i}" data-set="before">شوف النسخة القديمة</button>` : ''}
-        </div>
-        <div class="pr-meta">${p.built}</div>
+        ${p.result ? `<p class="sc-res">${p.result}</p>` : ''}
+        ${(p.problem || p.did) ? `<details class="sc-more">
+          <summary>تفاصيل الشغل</summary>
+          <div class="r"><b>المشكلة</b><p>${p.problem}</p></div>
+          <div class="r"><b>عملت إيه</b><p>${p.did}</p></div>
+        </details>` : ''}
       </div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
+
+  /* الفيديو يشتغل وهو ظاهر بس */
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if(e.isIntersecting) e.target.play().catch(()=>{}); else e.target.pause();
+    }), {threshold:.25});
+    el.querySelectorAll('video').forEach(v => io.observe(v));
+  }
 }
 
 /* ---------- لايت بوكس بمعرض ---------- */
