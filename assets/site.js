@@ -252,6 +252,68 @@ function renderMsgs(){
 }
 
 /* ---------- كروت الويب سايتس ---------- */
+/* ===== إجمالي النتايج — بيتحسب لوحده من الفترات + عدّاد متحرك ===== */
+const LEDGER = [
+  { rev:1520000, spend:136727, orders:1720 },   /* 8 – 31 مايو 2026 */
+  { rev:4640000, spend:350800, orders:6005 },   /* يونيو 2026 */
+  { rev:1530000, spend:191000, orders:2020 },   /* يوليو 2026 */
+  { rev:2570000, spend:224000, orders:3915 },   /* أغسطس 2026 */
+  { rev:3070000, spend:403399, orders:4335 },   /* أكتوبر 2026 */
+  { rev:1810000, spend:250105, orders:2360 }    /* 1 – 15 نوفمبر 2026 */
+];
+
+function statTotals(){
+  const t = LEDGER.reduce((a,p)=>({rev:a.rev+p.rev, spend:a.spend+p.spend, orders:a.orders+p.orders}),
+                          {rev:0, spend:0, orders:0});
+  const floor = (n,d)=> Math.floor(n * Math.pow(10,d)) / Math.pow(10,d);
+  return {
+    revenue:{ to:floor(t.rev/1e6,1),   dec:1, suf:'M+' },
+    spend:  { to:floor(t.spend/1e6,2), dec:2, suf:'M+' },
+    roas:   { to:floor(t.rev/t.spend,1), dec:1, suf:'x' },
+    orders: { to:Math.floor(t.orders/1000)*1000, dec:0, suf:'+', group:true }
+  };
+}
+
+function fmtStat(n,v){
+  const s = v.group ? Math.round(n).toLocaleString('en-US') : n.toFixed(v.dec);
+  return s + v.suf;
+}
+
+function renderStats(){
+  const vals = statTotals();
+  const els = document.querySelectorAll('[data-stat]');
+  if(!els.length) return;
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  els.forEach(el=>{
+    const v = vals[el.getAttribute('data-stat')]; if(!v) return;
+    el.textContent = fmtStat(v.to, v);
+    if(still || !('IntersectionObserver' in window)) return;
+    el.dataset.done = '';
+  });
+
+  if(still || !('IntersectionObserver' in window)) return;
+
+  const run = el => {
+    const v = vals[el.getAttribute('data-stat')]; if(!v || el.dataset.done === '1') return;
+    el.dataset.done = '1';
+    const dur = 1500, t0 = performance.now();
+    const step = now => {
+      const p = Math.min((now - t0) / dur, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmtStat(v.to * e, v);
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = fmtStat(v.to, v);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const io = new IntersectionObserver(es => es.forEach(e=>{
+    if(e.isIntersecting){ run(e.target); io.unobserve(e.target); }
+  }), {threshold:.4});
+  els.forEach(el=>{ el.textContent = fmtStat(0, vals[el.getAttribute('data-stat')] || {dec:0,suf:''}); io.observe(el); });
+}
+
 function renderProjects(){
   const el = $('#projList'); if(!el) return;
   const grab = (list,kind) => { const h = list.find(x => x[0].indexOf('-'+kind+'-') > -1); return h ? h[0] : null; };
@@ -395,7 +457,7 @@ document.addEventListener('keydown', e=>{
 const hdr = document.querySelector('header');
 if(hdr) addEventListener('scroll', ()=>{ hdr.classList.toggle('small', scrollY > 120); }, {passive:true});
 
-renderCases(); renderMsgs(); renderProjects();
+renderCases(); renderMsgs(); renderProjects(); renderStats();
 paintHighlight(true);
 initFX();
 
