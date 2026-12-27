@@ -60,9 +60,9 @@ const CASES = [
     shots:['ads-august-meta.jpg','ads-august-store.jpg'] },
 
   { dark:false, tag:'براند كوزماتكس', per:'20 يوليو – 27 سبتمبر',
-    title:'عائد 9.5 ضعف والتحويل زاد 225%',
-    body:'حملة واحدة على شهرين: صرفت 29.9 ألف ورجعوا 283.4 ألف، 175 أوردر ب 171 جنيه. ومتوسط قيمة الأوردر طلع زي الويب سايت تقريبا بالظبط (1,619 مقابل 1,622 جنيه).',
-    kpis:[['9.5x','ROAS'],['283.4K','EGP Revenue'],['175','Orders'],['+225%','Website CVR']],
+    title:'عائد 9.5 ضعف على حملة واحدة في شهرين',
+    body:'',
+    kpis:[['9.5x','ROAS'],['283.4K','EGP Revenue'],['175','Orders'],['1.5%','Website CVR']],
     shots:['ads-cosmetics-meta.jpg','ads-cosmetics-store.jpg'] },
 
   { dark:true, tag:'براند فاشون', per:'8 – 31 مايو 2026',
@@ -217,7 +217,7 @@ function renderCases(){
         <span class="pill tag">${c.tag}</span><span class="per">${c.per}</span>
       </div>
       <h3>${c.title}</h3>
-      <p>${c.body}</p>
+      ${c.body ? `<p>${c.body}</p>` : ''}
       <div class="kpis">${c.kpis.map(k=>`<div class="kpi"><b class="ltr">${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
       <div class="shots">${c.shots.map(s=>
         `<div class="shot" data-one="assets/img/${s}"><img src="assets/img/${s}" alt="" loading="lazy"></div>`).join('')}</div>
