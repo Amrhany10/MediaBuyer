@@ -23,6 +23,18 @@ const HIGHLIGHTS = [
 
 /* كيس ستادي الإعلانات — كل كارت حملة أو فترة لوحدها */
 const CASES = [
+  { dark:true, tag:'براند فاشون', per:'أكتوبر 2026',
+    title:'3.26 مليون مبيعات في شهر بإنفاق 403 ألف',
+    body:'',
+    kpis:[['4,183','Orders'],['3.26M','Total Sales'],['7.61x','ROAS'],['711','AOV'],['2.91%','Website CVR']],
+    shots:['ads-oct-meta.jpg','ads-oct-store.jpg'] },
+
+  { dark:false, tag:'براند فاشون', per:'نوفمبر 2026',
+    title:'3.06 مليون مبيعات في شهر بإنفاق 378 ألف',
+    body:'',
+    kpis:[['3,474','Orders'],['3.06M','Total Sales'],['6.96x','ROAS'],['818','AOV'],['2.83%','Website CVR']],
+    shots:['ads-nov-meta.jpg','ads-nov-store.jpg'] },
+
   { dark:true, tag:'براند', per:'9 ديسمبر 2026',
     title:'عائد 27 ضعف ومعدل تحويل 6.12% في يوم',
     body:'',
