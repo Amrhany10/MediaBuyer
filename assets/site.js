@@ -84,8 +84,8 @@ const CASES = [
     shots:['ads-cosmetics-meta.jpg','ads-cosmetics-store.jpg'] },
 
   { dark:true, tag:'براند فاشون', per:'8 – 31 مايو 2026',
-    title:'مبيعات الويب سايت زادت 136% في 3 أسابيع',
-    body:'من لوحة الويب سايت: 1.59 مليون جنيه مبيعات، 1,763 أوردر، و51.1 ألف زيارة — الأوردرات زادت 215% والزيارات 157% عن الفترة اللي قبلها.',
+    title:'مبيعات الويب سايت +136% في 3 أسابيع',
+    body:'51.1 ألف زيارة حوّلت 1,763 أوردر بـ 1.59 مليون جنيه. مقارنة بالفترة اللي قبلها: الأوردرات +215% والزيارات +157%.',
     kpis:[['1,763','Orders'],['1.59M','Total Sales'],['11.6x','ROAS'],['852','AOV'],['3.45%','Website CVR']],
     shots:['ads-may-store.jpg'] }
 ];
@@ -238,7 +238,7 @@ function renderCases(){
       ${c.body ? `<p>${c.body}</p>` : ''}
       <div class="kpis">${c.kpis.map(k=>`<div class="kpi"><b class="ltr">${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
       <div class="shots">${c.shots.map(s=>
-        `<div class="shot" data-one="assets/img/${s}"><img src="assets/img/${s}" alt="" loading="lazy"></div>`).join('')}</div>
+        `<div class="shot${s.indexOf('store')>-1?'':' foot'}" data-one="assets/img/${s}"><img src="assets/img/${s}" alt="" loading="lazy"></div>`).join('')}</div>
     </article>`).join('');
 }
 

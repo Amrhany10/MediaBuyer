@@ -229,6 +229,7 @@ section{padding:58px 0 0}
 .shot{border-radius:var(--r-sm);overflow:hidden;background:var(--wine-soft);cursor:zoom-in}
 .case.light .shot{background:#F0E8D8}
 .shot img{width:100%;height:112px;object-fit:cover;object-position:top}
+.shot.foot img{object-position:bottom}
 @media(max-width:1000px){.cases{grid-template-columns:1fr}}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
 
